@@ -95,7 +95,19 @@ Print one of each. The two 3MF files in [`hardware`](hardware) hold all of them 
 
 ## Wiring
 
-![Wiring diagram with every part named](docs/images/wiring.png)
+### First, cut one pin
+
+**Do this before you join the XIAO and the radio board.** The radio board has a 10 kΩ resistor from D0 to 3V3 and a small button from D0 to GND, and this design uses D0 for the light. With the pin left in, about 0.33 mA flows through that resistor day and night, and the battery lasts four or five months instead of 19.
+
+1. Cut the XIAO's D0 pin flush with its black strip, so that it cannot enter the radio board. D0 is the first pin on the left with the USB socket at the top. If the strip is not soldered on yet, pull that one pin out of it instead.
+2. Join the two boards. With no battery and no USB cable connected, and nothing wired to D0 yet, measure between D0 and 3V3 on the XIAO. The meter must **not** show about 10 kΩ. If it does, the pin still touches.
+3. Solder the light's wire to D0 on the XIAO itself.
+
+We found this in the board maker's own drawings and have not measured it on real boards.
+
+### Then wire the rest
+
+![Wiring diagram with every part named, and the D0 pin marked for cutting](docs/images/wiring.png)
 
 | From | To |
 |---|---|
@@ -104,10 +116,10 @@ Print one of each. The two 3MF files in [`hardware`](hardware) hold all of them 
 | Lid contact, other wire | GND |
 | Buzzer, one leg | D6 through 470 Ω |
 | Buzzer, other leg | GND |
-| LED, long leg | D0 through 470 Ω |
+| LED, long leg | D0 on the XIAO, pin cut, through 470 Ω |
 | LED, short leg | GND |
 
-The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before the radio board covers them. To print the diagram, use the [PDF](docs/wiring_diagram.pdf).
+The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads are under the XIAO: solder that lead before you join the boards. To print the diagram, use the [PDF](docs/wiring_diagram.pdf).
 
 The contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter: it should beep with the magnet beside it, and be silent without.
 
@@ -127,7 +139,7 @@ The light on the XIAO blinks green once when the radio works, and red five times
 
 ## Putting it together
 
-First load the firmware and try everything on the table.
+First [cut the D0 pin](#first-cut-one-pin), then load the firmware and try everything on the table.
 
 1. Glue the spring half of the battery contacts into the case's tower, with its wires led out through the opening.
 2. Screw the box to the case: turn both over, slide the box's two feet under the case, and drive in the two M2.5 × 10 mm screws from below.
@@ -188,7 +200,7 @@ LoRaWAN allows only a little sending each hour, so some reports are late. A miss
 
 ## Battery
 
-**Expected life: about 19 months.** This is a calculation and not a measurement, from about 1500 usable mAh:
+**Expected life: about 19 months.** This is a calculation and not a measurement, from about 1500 usable mAh. **It needs the [cut D0 pin](#first-cut-one-pin):** without the cut, expect four or five months.
 
 | Use | mAh a day |
 |---|---|
