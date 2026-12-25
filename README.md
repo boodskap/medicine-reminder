@@ -6,7 +6,7 @@ A medicine box that reminds you when it was not opened. It beeps and flashes at 
 |---|---|---|
 | ![The closed medicine box with its battery case in front](docs/images/closed.png) | ![The medicine box with its lid open, showing two lanes](docs/images/open.png) | ![The battery pack tipped out of its case](docs/images/pack_out.png) |
 
-It is 84 mm wide, 219 mm long and 44 mm tall. The open lid lies on the table behind the box, so leave about 16 cm free there. The box inside is 77 × 124 × 38 mm, enough for two stacks of tablet strips.
+It is 84 mm wide, 226 mm long and 44 mm tall. The open lid lies on the table behind the box, so leave about 16 cm free there. The box inside is 77 × 124 × 38 mm, enough for two stacks of tablet strips.
 
 > [!CAUTION]
 > **This is a convenience, not a medical device.**
@@ -91,7 +91,7 @@ Use PETG with 4 walls and 0.2 mm layers. Print the box lid, the magnet cover and
 | `case.stl`, `case_lid.stl` | The battery case in front |
 | `pack_shell.stl`, `pack_cover.stl` | The snap-out battery pack. Print a second set for a spare pack |
 
-Print one of each. The two 3MF files in [`hardware`](hardware) hold all of them on two plates for a bed of 220 × 220 mm, and [`medicine_reminder.step`](hardware/medicine_reminder.step) is for changing them in a CAD program.
+Print one of each, but **print the pack first and try its latch in the case**. The two 3MF files in [`hardware`](hardware) hold all of them on two plates for a bed of 220 × 220 mm, and [`medicine_reminder.step`](hardware/medicine_reminder.step) is for changing them in a CAD program.
 
 ## Wiring
 
@@ -123,6 +123,36 @@ The radio board uses D1 to D5 and D8 to D10, so leave those free. The BAT pads a
 
 The contact has to be closed while its magnet is near. Sellers call this type normally closed (NC) or normally open (NO), so check yours with a meter: it should beep with the magnet beside it, and be silent without.
 
+## Circuit board
+
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
+The board replaces the wiring above, except for the battery pack. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
+
+> [!IMPORTANT]
+> This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
+
+**To order it,** send [`medicine_reminder_gerbers.zip`](hardware/pcb/fabrication/medicine_reminder_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [parts list](hardware/pcb/fabrication/medicine_reminder_parts_list.csv), the [schematic](hardware/pcb/fabrication/medicine_reminder_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/medicine_reminder_assembly_drawing.pdf) are beside it, and [`hardware/pcb`](hardware/pcb) opens in KiCad 9. The board and its parts are not in the cost above.
+
+**What differs from the wiring**
+
+- The D0 pin needs no cut here, because the board does not join D0 to the radio board. Never plug the radio board straight onto this XIAO.
+- A transistor (Q1) keeps a reversed battery away from the XIAO. Check the polarity with a meter all the same.
+- The buzzer sits on the board, just below the tube in the case lid. It may sound quieter than one glued into the lid.
+
+**Building it**
+
+1. Solder the small parts, then J1 and J2, then the buzzer. **Cut every leg below the board to 2 mm or less,** or the board does not fit the case.
+2. Leave the LED for later. Solder a short stiff wire to each BAT pad under the XIAO, standing straight down. Put the XIAO on, with these wires through the two inner holes, plus to plus. Solder the 14 pins and the two wires, and cut them short.
+3. Solder two 1 × 7 pin rows for the radio board. Plug it on **face down, with its button at the end marked BUTTON**. The wrong way round puts the supply on the wrong pins. Fit the antenna.
+4. Check with a meter that BAT+ and GND, 3V3 and GND, and 5V and GND are not joined.
+5. Power it from USB only, without the battery, and load the program.
+6. Take USB off. Fix the board on its three posts with **M2 × 5 mm screws, no longer**, because longer ones come through the floor. Put the LED into its two holes with the long leg at +, slide it up until it sits in the hole of the closed case lid, then mark it, solder it and cut its legs.
+7. Solder the spring half of the battery contacts to a lead with a 2-pin JST PH plug, for BATTERY, and the lid contact to a lead with a 2-pin JST XH plug, for LID. The two plugs do not fit each other's sockets. Finish all soldering before the battery comes near.
+8. Check with a meter that plus of the pack meets + at BATTERY. Then plug it in, with USB off.
+
 ## Loading the firmware
 
 The program loads from the Arduino IDE over USB-C. **Fit the antenna before you power the radio.**
@@ -143,7 +173,7 @@ First [cut the D0 pin](#first-cut-one-pin), then load the firmware and try every
 
 1. Glue the spring half of the battery contacts into the case's tower, with its wires led out through the opening.
 2. Stand the box behind the case, and join them with the four M2.5 × 12 mm screws from inside the box. A short hex key reaches them. Pull them snug and no more, because they cut their own thread in the plastic.
-3. Glue the buzzer into the ring under the case lid, its opening on the sound holes, and the LED into its hole. Keep the glue out of the buzzer's opening.
+3. Glue the buzzer into the tube under the case lid, right at the top, its opening on the sound holes, and the LED into its hole. Keep the glue out of the buzzer's opening.
 4. Solder everything as in the wiring diagram, and insulate every joint. Finish all soldering before the battery comes near.
 5. Stick the wired half of the contact onto the two pads with foam tape, a long side toward the medicine box. Stick in the radio. Keep the antenna flat along a side wall, away from the battery. Screw on the case lid with four countersunk screws.
 6. Put the magnet into the lid's holder, close it with the magnet cover and two countersunk screws, and check that nothing rattles.
@@ -237,7 +267,7 @@ A light that flashes all day would add about 0.4. Sums like these tend to be hop
 
 ## To make this a product
 
-**Untested so far:** the print, the hinge, the snap fit and whether the pack's button frees the whole catch, the wiring, how far the lid opens before the contact sees it, the loudness, the radio range and the battery life. Drops were not simulated either.
+**Untested so far:** the print, the circuit board, the hinge, the snap fit and whether the pack's button lets go as calculated, the wiring, how far the lid opens before the contact sees it, the loudness, the radio range and the battery life. Drops were not simulated either.
 
 **Simulated:** we ran the printed parts through a strength simulation, one part at a time, in PETG at 40 °C. A factor of 1 means that the part just breaks, and we aimed for at least 2. The tests are in [`hardware/source`](hardware/source).
 
@@ -245,20 +275,20 @@ A light that flashes all day would add about 0.4. Sums like these tend to be hop
 |---|---|---|
 | Presses on the middle of the closed lid | 100 N | 2.3 |
 | Leans on the open lid | 50 N | 2.6 |
-| Pushes the lid's end sideways | 10 N | 3.9 |
-| Pulls the hinge back, up, or down | 40, 40 or 60 N | 2.5, 4.3, 4.6 |
-| Lifts everything by the battery case: box, case | 20 N of weight | 3.0, 2.7 |
-| Pulls the pack without pressing its button: case at the latch and tabs, pack cover, pack tabs | 20 N | 3.9, 2.5, 2.6, 2.4 |
-| Presses the pack's button | 3.4 N | 2.1 |
+| Pushes the lid's end sideways | 10 N | 5.5 |
+| Pulls the hinge back, up, or down | 40, 40 or 60 N | 2.6, 4.2, 4.6 |
+| Lifts everything by the battery case: box, case | 20 N of weight | 3.0, 2.6 |
+| Pulls the pack without pressing its button: case at the latch and tabs, pack cover, pack tabs, catch | 20 N | 3.8, 2.4, 2.6, 2.4, 2.3 (rough) |
+| Presses the pack's button far enough to let go | 3.2 N | 3.0 |
 
-This is an estimate and not a test of a printed box. A badly printed part can break at about three quarters of these loads, so carry the box by its own sides.
+This is an estimate and not a test of a printed box. A badly printed part can break at about 70% of these loads, so carry the box by its own sides.
 
 **What to improve**
 
 - A clock with dose times, set from a phone, so that three doses a day work well. The receiver could send the time.
 - One contact for each compartment, for a weekly organizer, so that the right dose is checked and not only the lid.
 - A lid that clicks shut, a child-resistant version that older hands can still open, and plastic approved for contact with medicines.
-- One small circuit board with the radio module, the charger and a Hall switch, that wakes on the lid in place of looking twice a second.
+- One board with its own certified radio module, the charger and a Hall switch, that wakes on the lid in place of looking twice a second.
 - A warning at the receiver when the box falls silent.
 - A battery and charger with a temperature sensor, and a USB-C socket that works with every cable.
 - A different key in each unit, set at the factory, and encryption on the home link too.
@@ -282,6 +312,7 @@ This is an estimate and not a test of a printed box. A badly printed part can br
 | [`firmware/medicine_reminder`](firmware/medicine_reminder) | The program. `dose_timer.h` times the wait, and `contact_watch.h` watches the lid. `sensor_node.h` and `sensor_link.h` are shared with other sensor products and come from the [receiver's repository](https://github.com/boodskap/lora-receiver) |
 | [`lorawan`](lorawan) | Payload formatter for The Things Stack and ChirpStack |
 | [`hardware`](hardware) | STL, 3MF and STEP files, and the source of the 3D model in `source` |
+| [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad 9 files, files for the board maker, and `board.py`, which it was made from |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
 

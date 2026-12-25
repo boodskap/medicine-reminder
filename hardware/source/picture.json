@@ -46,12 +46,12 @@
     "name": "table",
     "box": [
      110,
-     240,
+     248,
      8
     ],
     "at": [
      8,
-     108,
+     112,
      -4
     ],
     "look": "wood"
@@ -65,7 +65,7 @@
     ],
     "at": [
      12,
-     142,
+     149,
      4.6
     ],
     "look": "#cfd8de"
@@ -79,7 +79,7 @@
     ],
     "at": [
      14,
-     139,
+     146,
      10
     ],
     "look": "#cfd8de"
@@ -93,7 +93,7 @@
     ],
     "at": [
      11,
-     144,
+     151,
      15.4
     ],
     "look": "#cfd8de"
@@ -201,7 +201,7 @@
    ],
    "screw_right": [
     "Hinge screws",
-    "M3 \u00d7 25 with locknuts"
+    "M3 × 25 with locknuts"
    ],
    "box": [
     "Medicine box",

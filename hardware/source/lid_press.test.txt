@@ -8,15 +8,15 @@
  ],
  "partMaterial": "PETG",
  "madeFor": {
-  "loads": "source=d7o53qu2166136261;axis=z;parts=1q0u4,1,0 31uq2,2,1 3iv3f,1,0 3pyn6,1,0 4w1e5,1,0 8r6hu,2,2 99ngo,2,0 aitkd,1,1 bpv4o,1,0 i603r,1,0 m5dtd,1,1 nk2mj,1,0 rvjac,1,0 vujc9,1,0 y71o2,1,1;31uq2:contact=-41.4,41.4,-14,14 53.2,216.8,61.1,76.1 26.4,44,26.5,35.5;8r6hu:contact=-41.4,41.4,-38.5,11,-11,38.5 53.2,216.8,210,210,216.4,216.4 26.4,44,36.3,36.3,41.8,41.8;aitkd:contact=-41.4,41.4,-1,1 53.2,216.8,82.5,205.9 26.4,44,26.4,34;m5dtd:contact=-41.4,41.4,-41.4,41.4 53.2,216.8,79.2,216.8 26.4,44,26.4,42.5;y71o2:contact=-41.4,41.4,-23,23 53.2,216.8,58.6,78.6 26.4,44,26.4,26.4;m5dtd:material=PETG;box.depth @ box.depth:mm1:130 @ box.depth=130;m5dtd:layout=11400,0,0,148,21.3,82.8,163.6,17.6;#=rzs925",
+  "loads": "source=dv1pkii2166136261;axis=z;parts=1q0u4,1,0 31uq2,2,1 3iv3f,1,0 3pyn6,1,0 4w1e5,1,0 8r6hu,2,2 99ngo,2,0 aitkd,1,1 bpv4o,1,0 i603r,1,0 m5dtd,1,1 nk2mj,1,0 rvjac,1,0 vujc9,1,0 y71o2,1,1;31uq2:contact=-41.4,41.4,-14,14 60.2,223.8,68.1,83.1 26.4,44,26.5,35.5;8r6hu:contact=-41.4,41.4,-38.5,11,-11,38.5 60.2,223.8,217,217,223.4,223.4 26.4,44,36.3,36.3,41.8,41.8;aitkd:contact=-41.4,41.4,-1,1 60.2,223.8,89.5,212.9 26.4,44,26.4,34;m5dtd:contact=-41.4,41.4,-41.4,41.4 60.2,223.8,86.2,223.8 26.4,44,26.4,42.5;y71o2:contact=-41.4,41.4,-23,23 60.2,223.8,65.6,85.6 26.4,44,26.4,26.4;m5dtd:material=PETG;box.depth @ box.depth:mm1:130 @ box.depth=130;m5dtd:layout=11400,0,0,155,21.3,82.8,163.6,17.6;#=1r7vxr9",
   "touches": "0=1;0:m5dtd=1;1=1;1:m5dtd=1;2=1;2:m5dtd=1;3=1;3:m5dtd=1;4=0",
   "strength": "formed=",
-  "answer": "source=d7o53qu2166136261;axis=z;solid=3892968722;strength=4017375292;up=[0,0,1];asked=864042591;seconds=14",
-  "edges": "wo8qb0=x 39~41.4 -41.4~41.4 near max:41.4 min0:38|rim flat [1,0,0] from [38,85.2,35.5] to [38,188.2,40] 0t7z-s0yb-100-h64v-@ushm;17wfrpo=x -41.4~-39 -41.4~41.4 near min:-41.4 min0:-38|rim convex [0,0,-1] from [-38,82.6,35.5] to [-35.4,85.2,40] 0t7z-m3x4-157-jhgo-@reya;l3jv7g=y 79.2~82.2 53.2~209.74 near min0:79.2 min1:82.6|plate flat [0,-1,0] from [24,79.2,40] to [36.4,79.2,43.2] 0t7z-xghk-100-e89t-qxct-@y5s7|rim convex [0,0,-1] from [35.4,82.6,35.5] to [38,85.2,40] 0t7z-s0yb-157-i2m7-@089t;1j9h34h=y 206.2~209.2 53.2~209.74 near max0:209.2 min0:204.2|plate convex [0,0,1] from [36.4,204.2,40] to [41.4,209.2,43.2] 0t7z-m3ic-100-349f-2y44-@crjt;g3rxuw=x 0~0 -16.01~3.2 middle max:3.2 min0:-3.2,y 140~140 130.89~149.36 near min0:139.04 max1:143.14,z 44~44 44~44 near min:44 min:44|mark flat [-0.82,-0.57,0] from [-3.2,139.04,43.4] to [4.83,150.51,44] 0t7z-lpm3-9-@tsb4|mark flat [-0.57,0.82,0] from [-3.85,130.52,43.4] to [14.17,143.14,44] 0t7z-e7qj-6-r45e-wt0m-@h9te"
+  "answer": "source=dv1pkii2166136261;axis=z;solid=3994669964;strength=4017375292;up=[0,0,1];asked=901574867;seconds=15",
+  "edges": "t8seuy=x 39~41.4 -41.4~41.4 near max:41.4 min0:38|rim flat [1,0,0] from [38,92.2,35.5] to [38,195.2,40] 0t7z-s0yb-100-5ds2-@ushm;1ff3vxe=x -41.4~-39 -41.4~41.4 near min:-41.4 min0:-38|rim convex [0,0,-1] from [-38,89.6,35.5] to [-35.4,92.2,40] 0t7z-m3x4-157-tkrg-@reya;1ec98j=y 86.2~89.2 60.2~216.74 near min0:86.2 min1:89.6|plate flat [0,-1,0] from [24,86.2,40] to [36.4,86.2,43.2] 0t7z-xghk-100-titd-944x-@y5s7|rim convex [0,0,-1] from [35.4,89.6,35.5] to [38,92.2,40] 0t7z-s0yb-157-8zvr-@089t;m6q4qd=y 213.2~216.2 60.2~216.74 near max0:216.2 min0:211.2|plate convex [0,0,1] from [36.4,211.2,40] to [41.4,216.2,43.2] 0t7z-m3ic-100-2vbe-v8en-@crjt;11jf5jf=x 0~0 -16.01~3.2 middle max:3.2 min0:-3.2,y 147~147 137.89~156.36 near min0:146.04 max1:150.14,z 44~44 44~44 near min:44 min:44|mark flat [-0.82,-0.57,0] from [-3.2,146.04,43.4] to [4.83,157.51,44] 0t7z-lpm3-9-@tsb4|mark flat [-0.57,0.82,0] from [-3.85,137.52,43.4] to [14.17,150.14,44] 0t7z-e7qj-6-pm72-5ads-@h9te"
  },
  "partBox": [
-  [-41.4,53.2,26.4],
-  [41.4,216.8,44]
+  [-41.4,60.2,26.4],
+  [41.4,223.8,44]
  ],
  "partUp": [0,0,1],
  "down": [0,0,-1],
@@ -26,7 +26,7 @@
   {
    "name": "Rim of the box",
    "faces": [
-    "plate flat [0,0,-1] from [-41.4,53.2,40] to [41.4,209.74,40] 0t7z-lpm3-80-@cva5"
+    "plate flat [0,0,-1] from [-41.4,60.2,40] to [41.4,216.74,40] 0t7z-lpm3-80-@cva5"
    ],
    "rests": true,
    "between": {
@@ -36,7 +36,7 @@
   {
    "name": "Rim of the box, left",
    "faces": [
-    "plate flat [0,0,-1] from [-41.4,53.2,40] to [41.4,209.74,40] 0t7z-lpm3-80-@cva5"
+    "plate flat [0,0,-1] from [-41.4,60.2,40] to [41.4,216.74,40] 0t7z-lpm3-80-@cva5"
    ],
    "rests": true,
    "between": {
@@ -46,21 +46,21 @@
   {
    "name": "Rim, front",
    "faces": [
-    "plate flat [0,0,-1] from [-41.4,53.2,40] to [41.4,209.74,40] 0t7z-lpm3-80-@cva5"
+    "plate flat [0,0,-1] from [-41.4,60.2,40] to [41.4,216.74,40] 0t7z-lpm3-80-@cva5"
    ],
    "rests": true,
    "between": {
-    "y": ["79.2 mm","82.2 mm"]
+    "y": ["86.2 mm","89.2 mm"]
    }
   },
   {
    "name": "Rim, back",
    "faces": [
-    "plate flat [0,0,-1] from [-41.4,53.2,40] to [41.4,209.74,40] 0t7z-lpm3-80-@cva5"
+    "plate flat [0,0,-1] from [-41.4,60.2,40] to [41.4,216.74,40] 0t7z-lpm3-80-@cva5"
    ],
    "rests": true,
    "between": {
-    "y": ["206.2 mm","209.2 mm"]
+    "y": ["213.2 mm","216.2 mm"]
    }
   }
  ],
@@ -68,9 +68,9 @@
   {
    "name": "Hand",
    "faces": [
-    "plate flat [0,0,1] from [-16.01,130.89,44] to [3.2,149.36,44] 0t7z-nq4e-61-uiov-z73w-@69vo"
+    "plate flat [0,0,1] from [-16.01,137.89,44] to [3.2,156.36,44] 0t7z-nq4e-61-jgkn-la8j-@69vo"
    ],
-   "spot": [0,"140 mm","44 mm"],
+   "spot": [0,"147 mm","44 mm"],
    "force": [0,0,"-100 N"],
    "supports": false
   }

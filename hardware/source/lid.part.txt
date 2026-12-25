@@ -13,17 +13,18 @@ part "Case lid" {
   far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
   soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.4 mm)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
-  // Ring for the buzzer, with holes for its sound
-  let buzzer_at = [-28 mm, 60 mm]
-  sketch ring_plan on plate.bottom { ring = circle(d: 16 mm, center: [-28 mm, -60 mm]) - circle(d: 12.7 mm, center: [-28 mm, -60 mm]) }
-  ring = extrude(ring_plan, 4 mm)
-  sketch sound_plan on plate.top { holes = repeat(circle(d: 1.8 mm), at: [[-28 mm, 60 mm], [-31 mm, 60 mm], [-25 mm, 60 mm], [-28 mm, 63 mm], [-28 mm, 57 mm]]) }
+  // Tube for the buzzer, with holes for its sound. A hand-wired buzzer is glued in at the top, and one on
+  // the circuit board ends just below the tube, which leads its sound out
+  let buzzer_at = [-28 mm, 58 mm]
+  sketch ring_plan on plate.bottom { ring = circle(d: 16 mm, center: [-28 mm, -58 mm]) - circle(d: 12.7 mm, center: [-28 mm, -58 mm]) }
+  ring = extrude(ring_plan, 8 mm)
+  sketch sound_plan on plate.top { holes = repeat(circle(d: 1.8 mm), at: [[-28 mm, 58 mm], [-31 mm, 58 mm], [-25 mm, 58 mm], [-28 mm, 61 mm], [-28 mm, 55 mm]]) }
   sound = cut(sound_plan, depth: 2 mm)
   // The reminder light looks out here
   sketch light_plan on plate.top { light = circle(d: 3.2 mm, center: [-28 mm, 47.6 mm]) }
   light = cut(light_plan, depth: 2 mm)
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
-  frame buzzer_seat = place(origin: [-28 mm, 60 mm, 21.6 mm], z: [0, 0, -1])
+  frame buzzer_seat = place(origin: [-28 mm, 58 mm, 21.6 mm], z: [0, 0, -1])
   frame led_at = place(origin: [-28 mm, 47.6 mm, 21.6 mm], z: [0, 0, 1])
   frame print_bed = place(plate.top, at: [0, 50 mm])
 }

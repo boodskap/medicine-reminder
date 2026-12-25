@@ -5,7 +5,7 @@ part "Case" {
   made by print(walls: 4, infill: 25)
   or made by print(walls: 4, infill: 25), material "ASA"
 
-  param room = 36 mm in 36..70 mm "Width of the electronics bay"
+  param room = 43 mm in 43..70 mm "Width of the electronics bay"
   // rough: contact sizes come from a seller's page. Measure yours and set them here and in the pack's cover.
   param contact_l = 15.4 mm in 6..22 mm "Contact block length"
   param contact_w = 4.6 mm in 3..8 mm "Contact block width"
@@ -55,7 +55,7 @@ part "Case" {
   sketch usb_plan on xz(5 mm) { notch = rect(15 mm, 20 mm, center: [-28 mm, 21 mm]) }
   usb_notch = cut(usb_plan, depth: 5.2 mm)
 
-  // Bars that carry the pack, clear of the wires and the wall screws
+  // Bars that carry the pack, clear of the wires
   sketch bars_plan on pack_bay.floor {
     a = rect(2 mm, 24 mm, center: [12 mm, 19.6 mm])
     b = rect(2 mm, 24 mm, center: [-15 mm, 19.6 mm])
@@ -69,9 +69,6 @@ part "Case" {
   socket = cut(socket_plan, depth: 5.6 mm)
   sketch wire_plan on xz(-16 mm) { way = rect(5 mm, 3 mm, center: [-28 mm, 3.5 mm]) }
   wire_way = cut(wire_plan, depth: 25.4 mm)
-
-  // Two wall screws, hidden behind the pack
-  wall_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
 
   // Two pads: the lid contact lies on them, close under the case's lid.
   // rough: usual size of an MC-38 contact, sellers differ by a millimetre or so
@@ -105,6 +102,13 @@ part "Case" {
   sketch posts_plan on electronics_bay.floor { posts = repeat(rect(6.6 mm, 6.6 mm), at: posts) }
   lid_posts = extrude(posts_plan, 19.6 mm)
   lid_pilots = hole(lid_posts.top, at: posts, d: 2.1 mm, depth: 9 mm)
+
+  // Three posts for the circuit board, with M2 x 5 mm screws. Hand-wired units don't use them.
+  // why: not at the shared case's places, because the lid contact needs the far side of the bay
+  let board_at = [[35.5 mm, 57 mm], [-35.6 mm, 51.1 mm], [-9 mm, 44.2 mm]]
+  sketch board_posts_plan on electronics_bay.floor { posts = repeat(circle(d: 5 mm), at: board_at) }
+  board_posts = extrude(board_posts_plan, 2.5 mm)
+  board_pilots = hole(board_posts.top, at: board_at, d: 1.6 mm, depth: 3.8 mm)
 
   frame switch_seat = place(origin: [0, switch_y, pad_top + 0.6 mm], z: [0, 0, 1])
   frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
