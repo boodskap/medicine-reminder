@@ -69,7 +69,7 @@ About **₹2,550** for one box, before delivery. Prices were on Indian shops' pa
 | Passive piezo buzzer TDK PS1240, 12.2 mm ([DigiKey India](https://www.digikey.in/en/products/detail/tdk-corporation/PS1240P02BT/935930)) | 53 |
 | Amber LED, 3 mm | 13 (est.) |
 | LiPo cell 103450, 3.7 V 1800 mAh, with protection board ([Probots](https://probots.co.in/3-7v-1800mah-lipo-battery-103450-open-ended.html)) | 339 |
-| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
+| TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)). Or our own [board with a temperature sensor](https://github.com/boodskap/lora-receiver/tree/main/hardware/battery-pack-pcb), which stops charging when the cell is too hot or cold. Nobody has made or tested that one yet | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistors: two of 470 Ω, one of 1 kΩ | 6 (est.) |
 | Screws: M2.5 × 8 mm, 3 pan head and 6 countersunk; M2.5 × 12 mm with a hex socket head, 4; M3 × 25 mm with locknut, 2 | 45 (est.) |
