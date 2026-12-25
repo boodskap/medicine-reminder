@@ -265,6 +265,12 @@ A light that flashes all day would add about 0.4. Sums like these tend to be hop
 - **Privacy.** The readings say something about a person's health and daily life. Ask that person before you share them. Readings to the home receiver are signed, so they cannot be forged without your key, but they are not encrypted. LoRaWAN encrypts them.
 - **Radio rules.** The home link uses 865.4 MHz, in India's licence-exempt 865 to 868 MHz band. Other countries have other rules.
 
+## Packaging
+
+![The open box from above, with the medicine box and its parts in their thermocol pockets](docs/images/packaging_open.png)
+
+A snug cardboard box, 280 x 135 x 95 mm inside, with pockets cut from flat thermocol (EPS) sheets. [`packaging`](packaging) has the cutting files, full-size paper patterns and a packing guide, with notes on sending the battery. It is a design: nothing has been cut or drop-tested yet.
+
 ## To make this a product
 
 **Untested so far:** the print, the circuit board, the hinge, the snap fit and whether the pack's button lets go as calculated, the wiring, how far the lid opens before the contact sees it, the loudness, the radio range and the battery life. Drops were not simulated either.
@@ -315,6 +321,7 @@ This is an estimate and not a test of a printed box. A badly printed part can br
 | [`hardware/pcb`](hardware/pcb) | The circuit board: KiCad 9 files, files for the board maker, and `board.py`, which it was made from |
 | [`docs`](docs) | Wiring diagram and pictures |
 | [`tests`](tests) | Checks that need no hardware: `tests/run.sh` |
+| [`packaging`](packaging) | Cardboard box and thermocol insert: cutting files, paper patterns and the packing guide |
 
 ## License
 
