@@ -1,0 +1,48 @@
+partdown 3
+assembly "Medicine box reminder" {
+  use case = part("case.part")
+  use lid = part("lid.part")
+  use pack = part("pack.part")
+  use cover = part("cover.part")
+  use cell = part("cell.part")
+  use charger = part("charger.part")
+  use radio = part("radio.part")
+  use switch = part("contact.part")
+  use buzzer = part("buzzer.part")
+  use led = part("led.part")
+  use pins_case = part("pins.part", z: 5.4 mm)
+  use pins_pack = part("pins.part", z: 2.8 mm)
+  use box = part("box.part")
+  use box_lid = part("box_lid.part")
+  use magnet = part("contact.part")
+  use magnet_cover = part("magnet_cover.part")
+  use divider = part("divider.part")
+  use screw_left = part("hinge_screw.part")
+  use screw_right = part("hinge_screw.part")
+  param lift = 0 deg in 0..60 deg "Tip the battery pack out"
+  param slide = 0 mm in 0..60 mm "Then slide it off the hinge"
+  joint lid_on = fixed(case.home, lid.home, same_way: true)
+  // The pack tips about its lower edge at the hinge end
+  frame hinge_case = place(origin: [-39 mm + slide * cos(lift), 0, 8 mm + slide * sin(lift)], z: [sin(0 deg - lift), 0, cos(lift)], x: [cos(lift), 0, sin(lift)])
+  joint pack_in = fixed(hinge_case, pack.hinge, same_way: true)
+  joint cover_on = fixed(pack.home, cover.home, same_way: true)
+  frame radio_at = place(origin: [28 mm, 59.2 mm, 2.2 mm], z: [0, 0, 1])
+  joint radio_in = fixed(radio_at, radio.foot)
+  joint cell_in = fixed(pack.cell_seat, cell.foot)
+  joint charger_in = fixed(pack.board_seat, charger.foot)
+  frame pins_low = place(origin: [-28 mm, 16 mm, 2.1 mm], z: [0, 0, 1])
+  joint pins_case_in = fixed(pins_low, pins_case.foot)
+  joint pins_pack_in = fixed(cover.contact_seat, pins_pack.foot)
+  joint switch_in = fixed(case.switch_seat, switch.foot)
+  joint buzzer_in = fixed(lid.buzzer_seat, buzzer.face)
+  joint led_in = fixed(lid.led_at, led.collar, same_way: true)
+
+  // The medicine box stands behind the battery case, and its lid carries the magnet over the contact
+  joint box_on = fixed(case.home, box.home, same_way: true)
+  joint opening = revolute(box.hinge, box_lid.hinge, same_way: true, limit: 0..108 deg, at: 0 deg)
+  joint magnet_in = fixed(box_lid.magnet_seat, magnet.foot)
+  joint magnet_cover_on = fixed(box_lid.cover_seat, magnet_cover.seat)
+  joint divider_in = fixed(box.divider_seat, divider.foot, same_way: true)
+  joint screw_left_in = fixed(box.screws_left, screw_left.seat, same_way: true)
+  joint screw_right_in = fixed(box.screws_right, screw_right.seat, same_way: true)
+}

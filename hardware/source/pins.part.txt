@@ -1,0 +1,17 @@
+partdown 3
+part "Battery contact half" {
+  use case = part("case.part")
+  bought
+  designation "Magnetic spring contact, 2-pin, 1 A, one half"
+  mass 1 g
+  color "#2b2d30"
+  // rough: outline only, sellers do not state the size. It follows the socket in the case.
+  param z = 5.6 mm in 1..8 mm "Height"
+  sketch plan on xy { outline = rect(case.contact_l - 0.4 mm, case.contact_w - 0.4 mm) }
+  body = extrude(plan, z)
+  // The two contacts
+  sketch tips_plan on body.top { tips = repeat(circle(d: 1.8 mm), at: [[-1.27 mm, 0], [1.27 mm, 0]]) }
+  tips = extrude(tips_plan, 0.2 mm)
+  color tips.top "#d4af37"
+  frame foot = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,283 @@
+{
+ "model": "model.json",
+ "out": ".",
+ "looks": {
+  "pack": "blue",
+  "cover": "blue",
+  "box_lid": "blue",
+  "magnet_cover": "blue",
+  "divider": "teal",
+  "cell": "lipo",
+  "charger": "board",
+  "radio": "xiao_radio",
+  "switch": "#d9cda8",
+  "magnet": "#d9cda8",
+  "buzzer": "black",
+  "led": "orange",
+  "pins_*": "black",
+  "screw_*": "steel"
+ },
+ "cutaway": {
+  "hide": [
+   "divider",
+   "pins_*"
+  ],
+  "cut": [
+   "case",
+   "lid",
+   "pack",
+   "cover",
+   "box",
+   "box_lid",
+   "magnet_cover"
+  ],
+  "plane": {
+   "axis": "x",
+   "at": -14.2,
+   "remove": "-"
+  },
+  "view": [
+   -1,
+   -0.12,
+   0.4
+  ],
+  "scene": [
+   {
+    "name": "table",
+    "box": [
+     110,
+     240,
+     8
+    ],
+    "at": [
+     8,
+     108,
+     -4
+    ],
+    "look": "wood"
+   },
+   {
+    "name": "strip_1",
+    "box": [
+     36,
+     98,
+     5
+    ],
+    "at": [
+     12,
+     142,
+     4.6
+    ],
+    "look": "#cfd8de"
+   },
+   {
+    "name": "strip_2",
+    "box": [
+     36,
+     98,
+     5
+    ],
+    "at": [
+     14,
+     139,
+     10
+    ],
+    "look": "#cfd8de"
+   },
+   {
+    "name": "strip_3",
+    "box": [
+     36,
+     98,
+     5
+    ],
+    "at": [
+     11,
+     144,
+     15.4
+    ],
+    "look": "#cfd8de"
+   }
+  ],
+  "labels": {
+   "magnet": [
+    "Magnet",
+    "moves with the lid"
+   ],
+   "switch": [
+    "Lid contact",
+    "feels the magnet"
+   ],
+   "radio": [
+    "XIAO + LoRa radio",
+    "sends the message"
+   ],
+   "cell": [
+    "LiPo battery",
+    "in the snap-out pack"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "beeps when not opened"
+   ],
+   "box_lid": [
+    "Lid",
+    "opens to the back"
+   ],
+   "strip_3": [
+    "Medicines",
+    "in their own strips"
+   ],
+   "box": [
+    "Medicine box",
+    "printed"
+   ]
+  }
+ },
+ "exploded": {
+  "rows": [
+   [
+    "box_lid"
+   ],
+   [
+    "magnet"
+   ],
+   [
+    "magnet_cover"
+   ],
+   [
+    "divider",
+    "screw_left",
+    "screw_right"
+   ],
+   [
+    "box"
+   ],
+   [
+    "lid"
+   ],
+   [
+    "led",
+    "buzzer"
+   ],
+   [
+    "pack"
+   ],
+   [
+    "charger",
+    "cell"
+   ],
+   [
+    "pins_pack"
+   ],
+   [
+    "cover"
+   ],
+   [
+    "switch",
+    "radio",
+    "pins_case"
+   ],
+   [
+    "case"
+   ]
+  ],
+  "labels": {
+   "box_lid": [
+    "Box lid",
+    "printed"
+   ],
+   "magnet": [
+    "Magnet",
+    "MC-38, loose half"
+   ],
+   "magnet_cover": [
+    "Magnet cover",
+    "printed, two screws"
+   ],
+   "divider": [
+    "Divider",
+    "printed, lifts out"
+   ],
+   "screw_right": [
+    "Hinge screws",
+    "M3 \u00d7 25 with locknuts"
+   ],
+   "box": [
+    "Medicine box",
+    "printed"
+   ],
+   "lid": [
+    "Case lid",
+    "printed"
+   ],
+   "buzzer": [
+    "Buzzer",
+    "PS1240, passive"
+   ],
+   "led": [
+    "Light",
+    "amber LED, 3 mm"
+   ],
+   "pack": [
+    "Battery pack shell",
+    "printed, snaps out"
+   ],
+   "charger": [
+    "Charger board",
+    "TP4056, USB-C"
+   ],
+   "cell": [
+    "LiPo battery",
+    "103450, 1800 mAh"
+   ],
+   "pins_pack": [
+    "Battery contact",
+    "flat half, in the pack"
+   ],
+   "cover": [
+    "Pack cover",
+    "printed"
+   ],
+   "switch": [
+    "Lid contact",
+    "MC-38, wired half"
+   ],
+   "radio": [
+    "XIAO nRF52840 + LoRa",
+    "Wio-SX1262, 865 MHz"
+   ],
+   "pins_case": [
+    "Battery contact",
+    "spring half, in the case"
+   ],
+   "case": [
+    "Battery case",
+    "printed"
+   ]
+  },
+  "gap": 12,
+  "shift": {
+   "led": [
+    -8,
+    -6,
+    -9
+   ],
+   "buzzer": [
+    14,
+    0,
+    0
+   ],
+   "switch": [
+    -4,
+    -14,
+    0
+   ],
+   "radio": [
+    6,
+    0,
+    0
+   ]
+  }
+ }
+}

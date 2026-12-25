@@ -1,0 +1,12 @@
+partdown 3
+part "Piezo buzzer" {
+  bought
+  designation "Passive piezo buzzer TDK PS1240, 12.2 mm, 4 kHz"
+  mass 1 g
+  color "#26282b"
+  sketch plan on xy { body = circle(d: 12.2 mm) }
+  body = extrude(plan, 6.5 mm)
+  sketch port_plan on body.top { port = circle(d: 3 mm) }
+  port = cut(port_plan, depth: 0.5 mm)
+  frame face = place(body.top, at: [0, 0])
+}

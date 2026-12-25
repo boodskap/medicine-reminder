@@ -1,0 +1,14 @@
+partdown 3
+part "Hinge screw" {
+  bought
+  designation "M3 x 25 screw with locknut"
+  mass 2 g
+  color "#a9adb1"
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 2.5 mm)
+  sketch rod_plan on xy { rod = circle(d: 3 mm) }
+  rod = extrude(rod_plan, 25 mm, down: true)
+  sketch nut_plan on xy(-20.2 mm) { nut = ngon(6, across: 5.5 mm) }
+  nut = extrude(nut_plan, 4 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

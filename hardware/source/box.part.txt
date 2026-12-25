@@ -1,0 +1,60 @@
+partdown 3
+part "Medicine box" {
+  use case = part("case.part")
+  material "PETG"
+  color "#ece9e1"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "ASA"
+
+  param depth = 130 mm in 90..150 mm "Depth of the box"
+  param tall = 40 mm in 40..60 mm "Height without the lid"
+  param wall = 2.4 mm in 2..4 mm "Wall"
+  let half_x = case.half_x
+  let front_y = case.far_y
+  let back_y = front_y + depth
+  let mid_y = front_y + depth / 2
+  // Hinge axis
+  let pin_y = back_y + 4 mm
+  let pin_z = tall - 1 mm
+  let hinge_x = 26 mm
+
+  // Open box for strips and bottles, as wide as the battery case in front of it
+  sketch plan on xy { outline = rect(2 * half_x, depth, center: [0, mid_y], corner: 5 mm) }
+  body = extrude(plan, tall)
+  foot_edge = chamfer(edges(body.bottom, body.sides), 0.6 mm)
+  sketch inside_plan on body.top { inside = rect(2 * half_x - 2 * wall, depth - 2 * wall, center: [0, mid_y], corner: 3 mm) }
+  inside = cut(inside_plan, depth: tall - 2 mm)
+  // Two feet that go under the battery case and are screwed to it from below
+  sketch feet_plan on xy { feet = repeat(rect(case.foot_w, 24 mm, corner: 1.5 mm), at: [[-case.foot_x, front_y - 1 mm], [case.foot_x, front_y - 1 mm]]) }
+  feet = extrude(feet_plan, 3 mm)
+  foot_screws = hole(feet.bottom, at: [[-case.foot_x, 8 mm - front_y], [case.foot_x, 8 mm - front_y]], d: 2.9 mm, countersink_d: 5.2 mm, depth: 3 mm)
+
+  // Grooves between ribs for the divider
+  let rib_y = [front_y + wall + 1 mm, back_y - wall - 1 mm]
+  sketch ribs_plan on inside.floor { ribs = repeat(rect(2 mm, 3 mm), at: [[-2.3 mm, rib_y[0]], [2.3 mm, rib_y[0]], [-2.3 mm, rib_y[1]], [2.3 mm, rib_y[1]]]) }
+  divider_ribs = extrude(ribs_plan, tall - 8 mm)
+
+  // Outer knuckles of the two hinges, with a slope below so that they print without supports
+  let knuckle = [[back_y - 1 mm, pin_z], [pin_y, pin_z], [pin_y + 3 mm, pin_z - 2 mm], [back_y - 1 mm, pin_z - 10 mm]]
+  let sides = formula(a, is: polygon(knuckle) + circle(r: 3.6 mm, center: [pin_y, pin_z]))
+  sketch k1_plan on yz(-hinge_x - 10 mm) { knuckle = sides(0) }
+  k1 = extrude(k1_plan, 5.6 mm)
+  sketch k2_plan on yz(-hinge_x + 4.4 mm) { knuckle = sides(0) }
+  k2 = extrude(k2_plan, 5.6 mm)
+  sketch k3_plan on yz(hinge_x - 10 mm) { knuckle = sides(0) }
+  k3 = extrude(k3_plan, 5.6 mm)
+  sketch k4_plan on yz(hinge_x + 4.4 mm) { knuckle = sides(0) }
+  k4 = extrude(k4_plan, 5.6 mm)
+  sketch pins_plan on yz { bore = circle(d: 3.3 mm, center: [pin_y, pin_z]) }
+  pins = cut(pins_plan)
+  // Stop that holds the open lid, leaning back a little
+  sketch stop_plan on yz(-10 mm) { stop = polygon([[back_y - 1 mm, pin_z + 0.4 mm], [pin_y + 2.8 mm, pin_z + 0.4 mm], [pin_y + 3.2 mm, pin_z + 2.4 mm], [pin_y + 7 mm, pin_z + 2.4 mm], [pin_y + 7 mm, pin_z - 0.7 mm], [back_y - 1 mm, pin_z - 12.7 mm]]) }
+  stop = extrude(stop_plan, 20 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge = place(origin: [0, pin_y, pin_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame divider_seat = place(origin: [0, mid_y, 2 mm], z: [0, 0, 1])
+  frame screws_left = place(origin: [-hinge_x - 10 mm, pin_y, pin_z], z: [-1, 0, 0])
+  frame screws_right = place(origin: [hinge_x + 10 mm, pin_y, pin_z], z: [1, 0, 0])
+  frame print_bed = place(body.bottom, at: [0, -mid_y])
+}

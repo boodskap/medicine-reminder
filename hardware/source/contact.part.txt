@@ -1,0 +1,14 @@
+partdown 3
+part "Magnetic contact half, MC-38" {
+  bought
+  designation "MC-38 magnetic door contact"
+  mass 6 g
+  color "#f4f3ee"
+  // rough: outline only, usual size from sellers' pages
+  param x = 28 mm in 20..36 mm "Length"
+  param y = 15 mm in 8..18 mm "Width"
+  param z = 9 mm in 6..14 mm "Height"
+  sketch plan on xy { outline = rect(x, y, corner: 1.5 mm) }
+  body = extrude(plan, z)
+  frame foot = place(body.bottom, at: [0, 0])
+}

@@ -1,0 +1,19 @@
+partdown 3
+part "Divider" {
+  use box = part("box.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
+  param tall = 32 mm in 15..36 mm "Height"
+  let length = box.depth - 2 * box.wall - 0.6 mm
+  // Splits the box in two lanes, for example morning and evening. It lifts out by the dip in the middle
+  sketch side on yz {
+    sheet = rect(length, tall, center: [0, tall / 2], corner: 2 mm)
+    dip = slot(from: [-12 mm, tall], to: [12 mm, tall], width: 18 mm)
+    outline = sheet - dip
+  }
+  plate = extrude(side, 2 mm, both: true)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame print_bed = place(plate.right, at: [0, tall / 2])
+}

@@ -1,0 +1,67 @@
+partdown 3
+part "Box lid" {
+  use case = part("case.part")
+  use box = part("box.part")
+  material "PETG"
+  color "#4f8a96"
+  made by print(walls: 4, infill: 25)
+  or made by print(walls: 4, infill: 25), material "ASA"
+
+  // rough: usual size of the magnet half of an MC-38 contact. Measure yours.
+  param magnet_l = 28 mm in 20..30 mm "Magnet length"
+  param magnet_w = 15 mm in 8..16 mm "Magnet width"
+  param magnet_h = 9 mm in 5..10 mm "Magnet height"
+  let low = box.tall
+  let thick = 3 mm
+  let half_x = case.half_x
+  let front_y = case.far_y
+  let back_y = box.back_y
+  let magnet_y = case.switch_y
+  // Lower end of the magnet holder, clear of the battery case below
+  let holder_z = 26.4 mm
+
+  // Flat lid, printed with its top on the bed, with a tongue in front for the finger
+  sketch plan on xy(low) {
+    cover = rect(2 * half_x, box.depth, center: [0, box.mid_y], corner: 5 mm)
+    tongue = rect(48 mm, 60 mm, center: [0, front_y - 26 mm + 30 mm], corner: 6 mm)
+    outline = cover + tongue
+  }
+  plate = extrude(plan, thick)
+  soft = chamfer(edges(plate.top, plate.sides), 0.8 mm)
+  // Rim that drops inside the box on three sides
+  sketch rim_plan on plate.bottom {
+    outer = rect(2 * half_x - 2 * box.wall - 0.8 mm, box.depth - 2 * box.wall - 14 mm, center: [0, -box.mid_y + 6.6 mm], corner: 2.6 mm)
+    inner = rect(2 * half_x - 2 * box.wall - 4 mm, box.depth - 2 * box.wall - 17.2 mm, center: [0, -box.mid_y + 6.6 mm], corner: 1.4 mm)
+    back = rect(100 mm, 10 mm, center: [0, -back_y + 16 mm])
+    ring = outer - inner - back
+  }
+  rim = extrude(rim_plan, 1.8 mm)
+  // Holder that carries the magnet down, right over the contact in the battery case
+  sketch holder_plan on plate.bottom { holder = rect(46 mm, 20 mm, center: [0, -magnet_y], corner: 3 mm) }
+  holder = extrude(holder_plan, low - holder_z)
+  sketch pocket_plan on holder.bottom { pocket = rect(magnet_l + 0.8 mm, magnet_w + 0.8 mm, center: [0, -magnet_y], corner: 1 mm) }
+  pocket = cut(pocket_plan, depth: magnet_h + 0.2 mm)
+  cover_pilots = hole(holder.bottom, at: [[-19 mm, -magnet_y], [19 mm, -magnet_y]], d: 2.1 mm, depth: 8 mm)
+
+  // Middle knuckles of the two hinges
+  let knuckle = [[back_y - 4 mm, low], [box.pin_y, low], [box.pin_y, low + 2.6 mm], [box.pin_y - 0.6 mm, low + 3 mm], [back_y - 4 mm, low + 3 mm]]
+  sketch k1_plan on yz(-box.hinge_x - 4 mm) { knuckle = polygon(knuckle) + circle(r: 3.6 mm, center: [box.pin_y, box.pin_z]) }
+  k1 = extrude(k1_plan, 8 mm)
+  sketch k2_plan on yz(box.hinge_x - 4 mm) { knuckle = polygon(knuckle) + circle(r: 3.6 mm, center: [box.pin_y, box.pin_z]) }
+  k2 = extrude(k2_plan, 8 mm)
+  sketch pins_plan on yz { bore = circle(d: 3.4 mm, center: [box.pin_y, box.pin_z]) }
+  pins = cut(pins_plan)
+
+  // A capsule, sunk so that the lid still prints flat
+  sketch mark_plan on plate.top {
+    edge = turn(slot(from: [-11 mm, 0], to: [11 mm, 0], width: 18 mm) - slot(from: [-11 mm, 0], to: [11 mm, 0], width: 14 mm) + rect(2 mm, 16 mm), 35 deg)
+    mark = move(edge, by: [0, box.mid_y])
+  }
+  mark = cut(mark_plan, depth: 0.6 mm)
+
+  frame home = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame hinge = place(origin: [0, box.pin_y, box.pin_z], z: [-1, 0, 0], x: [0, 1, 0])
+  frame magnet_seat = place(origin: [0, magnet_y, holder_z + 0.1 mm], z: [0, 0, 1])
+  frame cover_seat = place(origin: [0, magnet_y, holder_z], z: [0, 0, -1])
+  frame print_bed = place(plate.top, at: [0, box.mid_y])
+}
