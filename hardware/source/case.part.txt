@@ -19,6 +19,9 @@ part "Case" {
   sketch plan on xy { outline = rect(2 * half_x, far_y + wall, center: [0, mid_y], corner: 5 mm) }
   body = extrude(plan, height)
   foot_edge = chamfer(edges(body.bottom, body.sides), 0.6 mm)
+  // Thicker end wall where the pack's latch holds on
+  sketch end_pad_plan on xy { pad = rect(3 mm, 25 mm, center: [half_x - 0.1 mm, 15.6 mm]) }
+  end_pad = extrude(end_pad_plan, 16.1 mm)
   // Seat for the lid over the electronics
   sketch seat_plan on xy(height) { seat = rect(100 mm, far_y, center: [0, 40.4 mm + far_y / 2]) }
   lid_seat = cut(seat_plan, depth: 2 mm)
@@ -32,8 +35,8 @@ part "Case" {
   sketch low_end_plan on yz(-35.4 mm) { gap = rect(44.2 mm, 20 mm, center: [17.1 mm, 24 mm]) }
   low_end = cut(low_end_plan, depth: 10 mm)
   sketch slots_plan on yz(-39 mm) {
-    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm])
-    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm])
+    a = rect(9 mm, 3.2 mm, center: [10 mm, 10.4 mm], corner: 0.8 mm)
+    b = rect(9 mm, 3.2 mm, center: [29 mm, 10.4 mm], corner: 0.8 mm)
   }
   hinge_slots = cut(slots_plan, depth: 10 mm)
   // Bevel on that wall that lets the pack tip up
@@ -42,8 +45,8 @@ part "Case" {
 
   // Latch end: a notch for the thumb, and a slot for the catch
   sketch latch_plan on yz(50 mm) {
-    thumb = rect(16 mm, 20 mm, center: [15.5 mm, 26 mm])
-    catch = rect(12.5 mm, 3.8 mm, center: [15 mm, 10.9 mm])
+    thumb = rect(15 mm, 20 mm, center: [15.6 mm, 26.1 mm])
+    catch = rect(12.2 mm, 3.7 mm, center: [14.9 mm, 10.85 mm], corner: 0.8 mm)
   }
   latch_openings = cut(latch_plan, depth: 11 mm)
   sketch lead_in_plan on xz(-7.5 mm) { bevel = polygon([[39 mm, 14.8 mm], [39.4 mm, 14.8 mm], [40.7 mm, 16.1 mm], [39 mm, 16.1 mm]]) }
@@ -70,30 +73,32 @@ part "Case" {
   // Two wall screws, hidden behind the pack
   wall_screws = hole(pack_bay.floor, at: [[-5 mm, 19.6 mm], [27 mm, 19.6 mm]], d: 4.5 mm)
 
-  // Two pads: the lid contact lies on them, close under the case's lid, and the box's feet go in below.
+  // Two pads: the lid contact lies on them, close under the case's lid.
   // rough: usual size of an MC-38 contact, sellers differ by a millimetre or so
   param switch_l = 28 mm in 20..29 mm "Lid contact length"
   param switch_w = 15 mm in 8..16 mm "Lid contact width"
-  param foot_w = 12 mm in 8..12 mm "Width of the box's feet"
-  let foot_x = 9 mm
+  let pad_x = 9 mm
+  let join_x = 25 mm
+  let join_z = 16 mm
   // Middle of the contact, and of the magnet above it
   let switch_y = far_y - 10.6 mm
   let pad_top = 11.6 mm
   sketch pads_plan on electronics_bay.floor {
-    pads = repeat(rect(foot_w + 3 mm, 17.6 mm, center: [0, 0]), at: [[-foot_x, far_y - wall - 8.8 mm], [foot_x, far_y - wall - 8.8 mm]])
+    pads = repeat(rect(15 mm, 17.6 mm, center: [0, 0]), at: [[-pad_x, far_y - wall - 8.8 mm], [pad_x, far_y - wall - 8.8 mm]])
   }
   pads = extrude(pads_plan, pad_top - wall)
   // Low ribs that keep the contact in place
   sketch ribs_plan on pads.top {
     ends = repeat(rect(1.6 mm, 8 mm), at: [[-switch_l / 2 - 1.2 mm, switch_y], [switch_l / 2 + 1.2 mm, switch_y]])
-    front = repeat(rect(6 mm, 1.4 mm), at: [[-foot_x, switch_y - switch_w / 2 - 1.1 mm], [foot_x, switch_y - switch_w / 2 - 1.1 mm]])
+    front = repeat(rect(6 mm, 1.4 mm), at: [[-pad_x, switch_y - switch_w / 2 - 1.1 mm], [pad_x, switch_y - switch_w / 2 - 1.1 mm]])
   }
   ribs = extrude(ribs_plan, 3.5 mm)
-  // Ways in for the box's two feet, open at the back
-  sketch ways_plan on xy(3.3 mm) { ways = repeat(rect(foot_w + 0.6 mm, 20 mm), at: [[-foot_x, far_y + 4.4 mm - 10 mm + 0.6 mm], [foot_x, far_y + 4.4 mm - 10 mm + 0.6 mm]]) }
-  foot_ways = cut(ways_plan, depth: 3.3 mm)
-  sketch pilots_plan on xy(10.8 mm) { pilots = repeat(circle(d: 2.1 mm), at: [[-foot_x, far_y - 8 mm], [foot_x, far_y - 8 mm]]) }
-  foot_pilots = cut(pilots_plan, depth: 7.6 mm)
+  // Two posts that the medicine box is screwed to, from inside the box. The higher the screws, the stronger the joint
+  let join = [[-join_x, join_z], [join_x, join_z], [-join_x, 6 mm], [join_x, 6 mm]]
+  sketch join_plan on electronics_bay.floor { posts = repeat(rect(14 mm, 7.6 mm), at: [[-join_x - 2 mm, far_y - 4.8 mm], [join_x + 2 mm, far_y - 4.8 mm]]) }
+  join_posts = extrude(join_plan, 18.4 mm)
+  sketch pilots_plan on xz(7 mm - far_y) { pilots = repeat(circle(d: 2.1 mm), at: join) }
+  join_pilots = cut(pilots_plan, depth: 10 mm)
 
   // Posts for the lid's screws
   let posts = [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]]

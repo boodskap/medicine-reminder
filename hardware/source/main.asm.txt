@@ -39,7 +39,8 @@ assembly "Medicine box reminder" {
 
   // The medicine box stands behind the battery case, and its lid carries the magnet over the contact
   joint box_on = fixed(case.home, box.home, same_way: true)
-  joint opening = revolute(box.hinge, box_lid.hinge, same_way: true, limit: 0..108 deg, at: 0 deg)
+  // The open lid lies on the table behind the box, so no stop has to hold it
+  joint opening = revolute(box.hinge, box_lid.hinge, same_way: true, limit: 0..192 deg, at: 0 deg)
   joint magnet_in = fixed(box_lid.magnet_seat, magnet.foot)
   joint magnet_cover_on = fixed(box_lid.cover_seat, magnet_cover.seat)
   joint divider_in = fixed(box.divider_seat, divider.foot, same_way: true)

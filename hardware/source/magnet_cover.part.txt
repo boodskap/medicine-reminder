@@ -6,7 +6,7 @@ part "Magnet cover" {
   or made by print(walls: 4, infill: 100), material "ASA"
   // Closes the magnet holder with two screws, so that the magnet can't fall among the medicines
   sketch plan on xy { outline = rect(46 mm, 20 mm, corner: 3 mm) }
-  plate = extrude(plan, 1.6 mm)
+  plate = extrude(plan, 2 mm)
   screws = hole(plate.bottom, at: [[-19 mm, 0], [19 mm, 0]], d: 2.9 mm, countersink_d: 5 mm)
   frame seat = place(plate.top, at: [0, 0])
   frame print_bed = place(plate.top, at: [0, 0])

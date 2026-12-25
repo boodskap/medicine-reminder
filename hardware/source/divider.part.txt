@@ -9,7 +9,7 @@ part "Divider" {
   let length = box.depth - 2 * box.wall - 0.6 mm
   // Splits the box in two lanes, for example morning and evening. It lifts out by the dip in the middle
   sketch side on yz {
-    sheet = rect(length, tall, center: [0, tall / 2], corner: 2 mm)
+    sheet = rect(length, tall, center: [0, tall / 2], corner: 5.5 mm)
     dip = slot(from: [-12 mm, tall], to: [12 mm, tall], width: 18 mm)
     outline = sheet - dip
   }

@@ -11,7 +11,7 @@ part "Case lid" {
   sketch plan on xy(21.6 mm) { outline = rect(82.8 mm, width, center: [0, 40.6 mm + width / 2]) }
   plate = extrude(plan, 2 mm)
   far_corners = fillet(edges(plate.back, plate.left + plate.right), 5 mm)
-  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.6 mm)
+  soft = chamfer(edges(plate.top, plate.sides + far_corners), 0.4 mm)
   screws = hole(plate.top, at: [[-36.2 mm, 44.4 mm], [36.2 mm, 44.4 mm], [-36.2 mm, 38 mm + room], [36.2 mm, 38 mm + room]], d: 2.8 mm, countersink_d: 5 mm)
   // Ring for the buzzer, with holes for its sound
   let buzzer_at = [-28 mm, 60 mm]

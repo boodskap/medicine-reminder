@@ -4,15 +4,15 @@ part "Box lid" {
   use box = part("box.part")
   material "PETG"
   color "#4f8a96"
-  made by print(walls: 4, infill: 25)
-  or made by print(walls: 4, infill: 25), material "ASA"
+  made by print(walls: 4, infill: 100)
+  or made by print(walls: 4, infill: 100), material "ASA"
 
   // rough: usual size of the magnet half of an MC-38 contact. Measure yours.
   param magnet_l = 28 mm in 20..30 mm "Magnet length"
   param magnet_w = 15 mm in 8..16 mm "Magnet width"
   param magnet_h = 9 mm in 5..10 mm "Magnet height"
   let low = box.tall
-  let thick = 3 mm
+  let thick = 4 mm
   let half_x = case.half_x
   let front_y = case.far_y
   let back_y = box.back_y
@@ -28,14 +28,14 @@ part "Box lid" {
   }
   plate = extrude(plan, thick)
   soft = chamfer(edges(plate.top, plate.sides), 0.8 mm)
-  // Rim that drops inside the box on three sides
+  // Rim that drops inside the box on three sides, and stiffens the lid
   sketch rim_plan on plate.bottom {
     outer = rect(2 * half_x - 2 * box.wall - 0.8 mm, box.depth - 2 * box.wall - 14 mm, center: [0, -box.mid_y + 6.6 mm], corner: 2.6 mm)
-    inner = rect(2 * half_x - 2 * box.wall - 4 mm, box.depth - 2 * box.wall - 17.2 mm, center: [0, -box.mid_y + 6.6 mm], corner: 1.4 mm)
+    inner = rect(2 * half_x - 2 * box.wall - 6 mm, box.depth - 2 * box.wall - 19.2 mm, center: [0, -box.mid_y + 6.6 mm], corner: 1.4 mm)
     back = rect(100 mm, 10 mm, center: [0, -back_y + 16 mm])
     ring = outer - inner - back
   }
-  rim = extrude(rim_plan, 1.8 mm)
+  rim = extrude(rim_plan, 4.5 mm)
   // Holder that carries the magnet down, right over the contact in the battery case
   sketch holder_plan on plate.bottom { holder = rect(46 mm, 20 mm, center: [0, -magnet_y], corner: 3 mm) }
   holder = extrude(holder_plan, low - holder_z)
@@ -44,7 +44,8 @@ part "Box lid" {
   cover_pilots = hole(holder.bottom, at: [[-19 mm, -magnet_y], [19 mm, -magnet_y]], d: 2.1 mm, depth: 8 mm)
 
   // Middle knuckles of the two hinges
-  let knuckle = [[back_y - 4 mm, low], [box.pin_y, low], [box.pin_y, low + 2.6 mm], [box.pin_y - 0.6 mm, low + 3 mm], [back_y - 4 mm, low + 3 mm]]
+  // Slopes at 45 degrees from the bed to the round, so that it prints without supports
+  let knuckle = [[back_y - 4 mm, low], [box.pin_y, low], [box.pin_y + 2.54 mm, box.pin_z + 2.54 mm], [box.pin_y + 0.08 mm, low + thick], [back_y - 4 mm, low + thick]]
   sketch k1_plan on yz(-box.hinge_x - 4 mm) { knuckle = polygon(knuckle) + circle(r: 3.6 mm, center: [box.pin_y, box.pin_z]) }
   k1 = extrude(k1_plan, 8 mm)
   sketch k2_plan on yz(box.hinge_x - 4 mm) { knuckle = polygon(knuckle) + circle(r: 3.6 mm, center: [box.pin_y, box.pin_z]) }

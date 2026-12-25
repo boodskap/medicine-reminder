@@ -6,7 +6,7 @@ A medicine box that reminds you when it was not opened. It beeps and flashes at 
 |---|---|---|
 | ![The closed medicine box with its battery case in front](docs/images/closed.png) | ![The medicine box with its lid open, showing two lanes](docs/images/open.png) | ![The battery pack tipped out of its case](docs/images/pack_out.png) |
 
-It is 83 mm wide, 222 mm long and 43 mm tall. The box inside is 78 × 125 × 38 mm, enough for two stacks of tablet strips.
+It is 84 mm wide, 219 mm long and 44 mm tall. The open lid lies on the table behind the box, so leave about 16 cm free there. The box inside is 77 × 124 × 38 mm, enough for two stacks of tablet strips.
 
 > [!CAUTION]
 > **This is a convenience, not a medical device.**
@@ -60,7 +60,7 @@ Every opening starts the wait again, also one by somebody who only looks inside 
 
 ## Parts and cost
 
-About **₹2,500** for one box, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
+About **₹2,550** for one box, before delivery. Prices were on Indian shops' pages in December 2026, and those marked "est." are our estimates. The home receiver is separate and costs about ₹3,100. One receiver serves all your sensors.
 
 | Part | About ₹ |
 |---|---|
@@ -72,8 +72,8 @@ About **₹2,500** for one box, before delivery. Prices were on Indian shops' pa
 | TP4056 charger board, USB-C, with protection: B+, B−, OUT+ and OUT− pads ([Robocraze](https://robocraze.com/products/tp4056-battery-charger-c-type-module-with-protection-1)) | 18 |
 | Magnetic spring contact pair, 2-pin ([Probots](https://probots.co.in/2p-magnetic-spring-loaded-pogo-pin-male-female-connector-socket-2-54-mm-pitch-dip.html)) | 149 |
 | Resistors: two of 470 Ω, one of 1 kΩ | 6 (est.) |
-| Screws: M2.5 × 8 mm, 3 pan head and 6 countersunk; M2.5 × 10 mm countersunk, 2; M3 × 25 mm with locknut, 2 | 45 (est.) |
-| About 200 g of PETG filament | 230 (est.) |
+| Screws: M2.5 × 8 mm, 3 pan head and 6 countersunk; M2.5 × 12 mm with a hex socket head, 4; M3 × 25 mm with locknut, 2 | 45 (est.) |
+| About 250 g of PETG filament | 280 (est.) |
 | Wire, heat-shrink tube, foam tape, epoxy, rubber feet | 100 (est.) |
 
 ## Printing
@@ -81,7 +81,7 @@ About **₹2,500** for one box, before delivery. Prices were on Indian shops' pa
 > [!TIP]
 > Measure the magnetic contact, the buzzer, the spring contacts, the charger board and the battery cell before you print. Their sellers do not state every size. If yours differ, change `switch_l`, `switch_w`, `contact_l` and `contact_w` in [`case.part.txt`](hardware/source/case.part.txt), `magnet_l`, `magnet_w` and `magnet_h` in [`box_lid.part.txt`](hardware/source/box_lid.part.txt), and `board_l` in [`pack.part.txt`](hardware/source/pack.part.txt). The pack is made for a cell of 50 × 34 × 10 mm and leaves about 2 mm above it, because these cells vary and swell a little with age. Do not press in a larger one.
 
-Use PETG with 4 walls and 0.2 mm layers. Nothing should need supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often.
+Use PETG with 4 walls and 0.2 mm layers. Print the box lid, the magnet cover and the divider solid (100% infill), the pack's cover with 60%, and the rest with 25 to 30%. The 3MF files carry these settings, the STL files do not. Nothing should need supports, and the files already lie the right way up. PLA is not a good choice, because the charger gets warm and the latch bends often.
 
 | File in [`hardware/stl`](hardware/stl) | What it is |
 |---|---|
@@ -142,7 +142,7 @@ The light on the XIAO blinks green once when the radio works, and red five times
 First [cut the D0 pin](#first-cut-one-pin), then load the firmware and try everything on the table.
 
 1. Glue the spring half of the battery contacts into the case's tower, with its wires led out through the opening.
-2. Screw the box to the case: turn both over, slide the box's two feet under the case, and drive in the two M2.5 × 10 mm screws from below.
+2. Stand the box behind the case, and join them with the four M2.5 × 12 mm screws from inside the box. A short hex key reaches them. Pull them snug and no more, because they cut their own thread in the plastic.
 3. Glue the buzzer into the ring under the case lid, its opening on the sound holes, and the LED into its hole. Keep the glue out of the buzzer's opening.
 4. Solder everything as in the wiring diagram, and insulate every joint. Finish all soldering before the battery comes near.
 5. Stick the wired half of the contact onto the two pads with foam tape, a long side toward the medicine box. Stick in the radio. Keep the antenna flat along a side wall, away from the battery. Screw on the case lid with four countersunk screws.
@@ -237,7 +237,21 @@ A light that flashes all day would add about 0.4. Sums like these tend to be hop
 
 ## To make this a product
 
-**Untested so far:** the print, the hinge and the snap fit, the wiring, how far the lid opens before the contact sees it, the loudness, the radio range and the battery life. The strength of the hinge and its stop was not simulated or tested.
+**Untested so far:** the print, the hinge, the snap fit and whether the pack's button frees the whole catch, the wiring, how far the lid opens before the contact sees it, the loudness, the radio range and the battery life. Drops were not simulated either.
+
+**Simulated:** we ran the printed parts through a strength simulation, one part at a time, in PETG at 40 °C. A factor of 1 means that the part just breaks, and we aimed for at least 2. The tests are in [`hardware/source`](hardware/source).
+
+| What somebody does | Load | Factor |
+|---|---|---|
+| Presses on the middle of the closed lid | 100 N | 2.3 |
+| Leans on the open lid | 50 N | 2.6 |
+| Pushes the lid's end sideways | 10 N | 3.9 |
+| Pulls the hinge back, up, or down | 40, 40 or 60 N | 2.5, 4.3, 4.6 |
+| Lifts everything by the battery case: box, case | 20 N of weight | 3.0, 2.7 |
+| Pulls the pack without pressing its button: case at the latch and tabs, pack cover, pack tabs | 20 N | 3.9, 2.5, 2.6, 2.4 |
+| Presses the pack's button | 3.4 N | 2.1 |
+
+This is an estimate and not a test of a printed box. A badly printed part can break at about three quarters of these loads, so carry the box by its own sides.
 
 **What to improve**
 
