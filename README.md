@@ -138,6 +138,8 @@ The board replaces the wiring above, except for the battery pack. The radio boar
 > [!IMPORTANT]
 > This board has been designed and checked on a computer only. Nobody has made or tested one. Have someone qualified review it before you order it.
 
+**Try its shape on paper first.** Print the [paper template](hardware/pcb/fabrication/medicine_reminder_paper_template.pdf) on A4 at 100 % ("Actual size"), check its rulers, stick it on card, cut it out and lay it in the printed case. It shows the outline, the screw holes and the height, not the circuit.
+
 **To order it,** send [`medicine_reminder_gerbers.zip`](hardware/pcb/fabrication/medicine_reminder_gerbers.zip) to a board maker: 2 layers, 1.6 mm, lead-free finish. The [parts list](hardware/pcb/fabrication/medicine_reminder_parts_list.csv), the [schematic](hardware/pcb/fabrication/medicine_reminder_schematic.pdf) and the [assembly drawing](hardware/pcb/fabrication/medicine_reminder_assembly_drawing.pdf) are beside it, and [`hardware/pcb`](hardware/pcb) opens in KiCad 9. The board and its parts are not in the cost above.
 
 **What differs from the wiring**
