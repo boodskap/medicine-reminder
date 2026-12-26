@@ -8,6 +8,10 @@ A medicine box that reminds you when it was not opened. It beeps and flashes at 
 
 It is 84 mm wide, 226 mm long and 44 mm tall. The open lid lies on the table behind the box, so leave about 16 cm free there. The box inside is 77 × 124 × 38 mm, enough for two stacks of tablet strips.
 
+![Top and bottom of the circuit board](docs/images/pcb.png)
+
+![The board with the radio boards on it](docs/images/pcb_assembled.png)
+
 > [!CAUTION]
 > **This is a convenience, not a medical device.**
 > - It can miss an opening, and it can fail to remind.
@@ -127,9 +131,7 @@ The contact has to be closed while its magnet is near. Sellers call this type no
 
 ## Circuit board
 
-![Top and bottom of the circuit board](docs/images/pcb.png)
-
-![The board with the radio boards on it](docs/images/pcb_assembled.png)
+The pictures of the board are [at the top of this page](#medicine-reminder).
 
 The board replaces the wiring above, except for the battery pack. The radio boards are the same bought ones, and the program does not change. The pictures of the radio boards are simplified.
 
